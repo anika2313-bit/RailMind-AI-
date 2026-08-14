@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailMind AI — Indian Rail Network Command Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="flag"><span></span><span></span><span></span></div>
+    <div>
+      <div class="logo">RailMind <b>AI</b></div>
+      <div class="tiny">INDIAN RAIL NETWORK INTELLIGENCE • SIH25022</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="clock" id="clock">14:32:08</div>
+    <div class="live-pill"><i></i> LIVE SIMULATION</div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">NETWORK-AWARE DECISION SUPPORT</div>
+    <h1>See the delay <em>before</em> it becomes a disruption.</h1>
+    <p>RailMind predicts the ripple effect of a local event across connected Indian rail movements and recommends the lowest-disruption action.</p>
+  </div>
+  <div class="hero-badges">
+    <span>🇮🇳 India-first concept</span>
+    <span>Human approval loop</span>
+    <span>Explainable recommendation</span>
+  </div>
+</section>
+
+<section class="kpis">
+  <div class="kpi"><small>ACTIVE MOVEMENTS</small><strong id="kpiTrains">07</strong><span>across demo corridor</span></div>
+  <div class="kpi"><small>ON-TIME RATE</small><strong id="kpiOnTime">—</strong><span>current simulated state</span></div>
+  <div class="kpi"><small>NETWORK IMPACT</small><strong id="kpiImpact">LOW</strong><span>AI assessment</span></div>
+  <div class="kpi"><small>CONFLICTS</small><strong id="kpiConflicts">—</strong><span>requiring attention</span></div>
+</section>
+
+<section class="layout">
+  <div class="panel map-panel">
+    <div class="panel-head">
+      <div>
+        <div class="section-label">01 / NETWORK VIEW</div>
+        <h2>India Rail Grid — live simulation</h2>
+      </div>
+      <div class="legend">
+        <span><i class="dot express"></i>Express</span>
+        <span><i class="dot passenger"></i>Passenger</span>
+        <span><i class="dot freight"></i>Freight</span>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <svg viewBox="0 0 900 620" class="india-map" aria-label="stylised Indian rail network">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="bggrad" x1="0" x2="1"><stop offset="0" stop-color="#0b1728"/><stop offset="1" stop-color="#10253a"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="900" height="620" rx="22" fill="url(#bggrad)"/>
+        <!-- stylised India silhouette -->
+        <path class="india" d="M440 65 L500 84 528 119 558 139 548 173 578 201 565 238 604 269 588 300 613 334 594 365 584 402 566 443 540 487 523 535 492 572 466 540 448 503 420 468 394 433 375 398 351 372 328 343 305 318 284 286 279 251 296 225 310 191 332 161 351 128 387 104 413 78 Z"/>
+        <!-- trunk corridors -->
+        <g class="route" id="route-main">
+          <path d="M348 270 C420 245 490 242 560 275 S690 352 760 380"/>
+          <path d="M385 160 C420 220 458 270 488 340 S535 456 566 505"/>
+          <path d="M305 315 C390 320 485 340 594 360 S690 401 770 430"/>
+          <path d="M430 138 C520 210 620 235 716 217"/>
+          <path d="M356 392 C450 410 530 448 640 485"/>
+          <path d="M472 285 C438 350 408 398 352 450"/>
+        </g>
+        <g class="route-active">
+          <path d="M348 270 C420 245 490 242 560 275 S690 352 760 380"/>
+          <path d="M385 160 C420 220 458 270 488 340 S535 456 566 505"/>
+        </g>
+        <!-- city nodes -->
+        <g class="node n-delhi"><circle cx="420" cy="160" r="11"/><circle cx="420" cy="160" r="20" class="pulse"/></g>
+        <g class="node n-mumbai"><circle cx="352" cy="392" r="11"/></g>
+        <g class="node n-kolkata"><circle cx="716" cy="217" r="11"/></g>
+        <g class="node n-hyd"><circle cx="472" cy="285" r="11"/></g>
+        <g class="node n-chennai"><circle cx="488" cy="430" r="11" class="selected"/></g>
+        <g class="node n-blr"><circle cx="452" cy="371" r="11"/></g>
+        <g class="node n-madurai"><circle cx="492" cy="520" r="11"/></g>
+        <g class="node n-vill"><circle cx="520" cy="465" r="8"/></g>
+        <g class="labels">
+          <text x="438" y="154">DELHI</text>
+          <text x="368" y="389">MUMBAI</text>
+          <text x="734" y="213">KOLKATA</text>
+          <text x="490" y="280">HYDERABAD</text>
+          <text x="507" y="438">CHENNAI</text>
+          <text x="470" y="368">BENGALURU</text>
+          <text x="510" y="526">MADURAI</text>
+          <text x="537" y="469">VILLUPURAM</text>
+        </g>
+
+        <!-- trains -->
+        <g class="train-icon t1"><rect x="470" y="251" width="38" height="17" rx="4"/><text x="477" y="264">101</text></g>
+        <g class="train-icon t2"><rect x="486" y="397" width="38" height="17" rx="4"/><text x="492" y="410">205</text></g>
+        <g class="train-icon t3"><rect x="531" y="299" width="38" height="17" rx="4"/><text x="537" y="312">310</text></g>
+      </svg>
+
+      <div class="map-overlay">
+        <div><b id="mapTitle">Corridor focus</b><span>South India demonstration corridor</span></div>
+        <div class="mini-chip">AI monitoring <b>ON</b></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="panel control-panel">
+    <div class="section-label">02 / AI CONTROL DESK</div>
+    <h2>What-if simulator</h2>
+    <p class="muted">Create a disruption and let RailMind predict the network response.</p>
+
+    <label>Train / movement</label>
+    <select id="trainSelect"></select>
+
+    <div class="two">
+      <div>
+        <label>Extra delay</label>
+        <input id="delayInput" type="number" min="0" max="180" value="12">
+      </div>
+      <div>
+        <label>Scenario</label>
+        <select id="scenarioSelect">
+          <option value="delay">Unplanned delay</option>
+          <option value="signal">Signal restriction</option>
+          <option value="platform">Platform occupation</option>
+          <option value="weather">Weather impact</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="ai-btn" id="simulateBtn">⚡ Run AI Ripple Simulation</button>
+
+    <div class="score-card">
+      <div class="score-top"><span>Predicted network impact</span><b id="impactValue">—</b></div>
+      <div class="meter"><span id="impactBar"></span></div>
+      <div class="score-bottom"><span id="affectedSections">Select a scenario</span><span id="confidence">Confidence —</span></div>
+    </div>
+
+    <div class="recommend">
+      <div class="recommend-top"><span>RECOMMENDED ACTION</span><span class="ai-tag">AI</span></div>
+      <div class="recommend-text" id="recommendText">Run the simulator to generate a recommendation.</div>
+      <div class="why" id="whyText"></div>
+      <button id="approveBtn" class="approve" disabled>✓ Approve controller action</button>
+    </div>
+  </aside>
+</section>
+
+<section class="layout lower">
+  <div class="panel">
+    <div class="panel-head">
+      <div><div class="section-label">03 / MOVEMENT BOARD</div><h2>Train operations</h2></div>
+      <span class="updated" id="updated">Updated just now</span>
+    </div>
+    <div id="trainBoard" class="train-board"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><div class="section-label">04 / CONFLICT RADAR</div><h2>Detected dependencies</h2></div>
+    </div>
+    <div id="conflictList" class="conflict-list"></div>
+  </div>
+</section>
+
+<section class="thinking">
+  <div class="thinking-card">
+    <div class="big-no">01</div>
+    <div><b>Observe</b><span>Current train, section and platform state.</span></div>
+  </div>
+  <div class="thinking-card">
+    <div class="big-no">02</div>
+    <div><b>Predict</b><span>Estimate how today's delay propagates through connected traffic.</span></div>
+  </div>
+  <div class="thinking-card active">
+    <div class="big-no">03</div>
+    <div><b>Explain</b><span>Show the controller why the recommendation is being made.</span></div>
+  </div>
+  <div class="thinking-card">
+    <div class="big-no">04</div>
+    <div><b>Approve</b><span>Keep the human controller in the final decision loop.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>RailMind AI • SIH25022 • Prototype / Simulation</span>
+  <span>Inspired by Indian railway operations • No official railway connection</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

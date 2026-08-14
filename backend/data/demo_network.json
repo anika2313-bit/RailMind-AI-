@@ -1,0 +1,88 @@
+{
+  "trains": [
+    {
+      "id": "RM101",
+      "name": "Chennai Express",
+      "origin": "Chennai",
+      "destination": "Bengaluru",
+      "section": "S-01",
+      "delay": 4,
+      "priority": "Express",
+      "status": "Minor Delay",
+      "progress": 67,
+      "platform": "P4"
+    },
+    {
+      "id": "RM205",
+      "name": "Kaveri Passenger",
+      "origin": "Chennai",
+      "destination": "Villupuram",
+      "section": "S-01",
+      "delay": 2,
+      "priority": "Passenger",
+      "status": "On Time",
+      "progress": 48,
+      "platform": "P2"
+    },
+    {
+      "id": "RM310",
+      "name": "Dakshin Freight",
+      "origin": "Villupuram",
+      "destination": "Madurai",
+      "section": "S-02",
+      "delay": 13,
+      "priority": "Freight",
+      "status": "Delayed",
+      "progress": 55,
+      "platform": "L1"
+    },
+    {
+      "id": "RM412",
+      "name": "Intercity Express",
+      "origin": "Bengaluru",
+      "destination": "Chennai",
+      "section": "S-01",
+      "delay": 11,
+      "priority": "Express",
+      "status": "Delayed",
+      "progress": 74,
+      "platform": "P5"
+    },
+    {
+      "id": "RM520",
+      "name": "Vaigai Passenger",
+      "origin": "Madurai",
+      "destination": "Tirunelveli",
+      "section": "S-03",
+      "delay": 0,
+      "priority": "Passenger",
+      "status": "On Time",
+      "progress": 29,
+      "platform": "P1"
+    },
+    {
+      "id": "RM611",
+      "name": "Bharat Bulk Freight",
+      "origin": "Hyderabad",
+      "destination": "Chennai",
+      "section": "S-04",
+      "delay": 6,
+      "priority": "Freight",
+      "status": "Minor Delay",
+      "progress": 62,
+      "platform": "L2"
+    },
+    {
+      "id": "RM708",
+      "name": "Deccan Superfast",
+      "origin": "Hyderabad",
+      "destination": "Mumbai",
+      "section": "S-04",
+      "delay": 3,
+      "priority": "Express",
+      "status": "Minor Delay",
+      "progress": 51,
+      "platform": "P3"
+    }
+  ]
+}
